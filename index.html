@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Practice programming with real coding problems. Explore algorithms, improve your skills, and write solutions in Code Camp."
+    />
+    <meta name="application-name" content="Code Camp" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Code Camp — Practice with real problems</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Code Camp" />
+    <meta property="og:title" content="Code Camp — Practice with real problems" />
+    <meta
+      property="og:description"
+      content="Practice programming with real coding problems. Explore algorithms, improve your skills, and write solutions in Code Camp."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Code Camp — Practice with real problems" />
+    <meta
+      name="twitter:description"
+      content="Practice programming with real coding problems. Explore algorithms, improve your skills, and write solutions in Code Camp."
+    />
+    <link rel="icon" href="favicon/favicon_io/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon_io/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="favicon/favicon_io/apple-touch-icon.png" />
+    <link rel="manifest" href="favicon/favicon_io/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      #monaco-editor {
+        flex: 1;
+        min-width: 0;
+        min-height: 350px;
+        height: 100%;
+        overflow: hidden;
+      }
+      .run-button {
+        border: 1px solid #a4e7a3;
+        border-radius: 5px;
+        padding: 9px 14px;
+        background: #a4e7a3;
+        color: #10170f;
+        font:
+          600 11px "DM Sans",
+          sans-serif;
+        cursor: pointer;
+      }
+      .run-button:hover {
+        background: #b8f0b7;
+      }
+      .run-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .language-value {
+        cursor: pointer;
+      }
+      .error-banner {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        width: min(560px, calc(100vw - 32px));
+        padding: 14px 18px;
+        border: 1px solid #754343;
+        border-radius: 8px;
+        background: #28191c;
+        color: #ffd2d2;
+        box-shadow: 0 12px 35px #0008;
+        font: 13px 'DM Sans', sans-serif;
+      }
+      .error-banner[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="error-banner" class="error-banner" role="alert" aria-live="assertive" hidden>
+      Something went wrong while loading. Please try again.
+    </div>
+    <input
+      class="view-toggle"
+      type="checkbox"
+      id="task-view"
+      aria-label="Open problem"
+    />
+
+    <main class="home">
+      <section class="hero">
+        <a class="hero-brand" href="#home" aria-label="Code Camp home">
+          <img src="images/%7B%20(1).png" alt="Code Camp logo" />
+        </a>
+        <div class="hero-copy">
+          <span class="eyebrow"
+            ><span class="live-dot"></span> PRACTICE BY DOING</span
+          >
+          <h1>Learn with<br /><span>real problems.</span></h1>
+          <p>Build your skills one thoughtful coding challenge at a time.</p>
+          <a class="hero-link" href="#problem-list"
+            >Explore the problem <span>↓</span></a
+          >
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="code-card">
+            <span class="dots">● ● ●</span
+            ><code
+              ><i>public class</i> Solution {<br />&nbsp;&nbsp;<b
+                >public static int</b
+              >
+              Solve() {<br />&nbsp;&nbsp;&nbsp;&nbsp;<em>return</em>
+              <strong>42</strong>;<br />&nbsp;&nbsp;}<br />}</code
+            >
+            <div class="code-result">&lt;/&gt; Keep building</div>
+          </div>
+          <div class="float-chip chip-a">01 <span>Arrays</span></div>
+        </div>
+        <div class="hero-bottom">
+          <span><b>01</b> hand-picked challenge</span
+          ><span class="hero-line"></span><span>More problems coming soon</span>
+        </div>
+      </section>
+
+      <section class="problems" id="problem-list">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR PRACTICE SPACE</span>
+            <h2>Choose a challenge<span class="accent">.</span></h2>
+          </div>
+          <span class="count">01 <i>/ 01</i> PROBLEM</span>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <span>⌕</span
+            ><input
+              type="search"
+              placeholder="Search problems…"
+              aria-label="Search problems"
+            />
+          </div>
+          <div class="filters">
+            <label for="difficulty">Difficulty</label
+            ><select id="difficulty">
+              <option value="">All levels</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option></select
+            ><label class="star-filter"
+              ><input type="checkbox" /><span>☆</span> Starred</label
+            >
+          </div>
+        </div>
+        <div class="list-head">
+          <span>PROBLEM</span><span>TOPICS</span><span>DIFFICULTY</span
+          ><span></span>
+        </div>
+        <div id="problems-container"></div>
+        <div class="empty-note" id="empty-problems" hidden>
+          <span>✦</span> More challenges are on the way.
+        </div>
+      </section>
+      <footer>
+        <span class="brand">
+          <img class="brand-logo" src="images/%7B%20(1).png" alt="Code Camp logo" />
+          <span>Code Camp</span>
+        </span>
+        <span>Practice. Learn. Repeat.</span>
+      </footer>
+    </main>
+
+<section class="workspace" aria-label="Problem workspace">
+  <div class="work-top">
+    <label for="task-view" class="back">
+      ← <span>Back to problems</span>
+    </label>
+    <span class="work-brand"><img class="work-logo" src="images/%7B%20(1).png" alt="" /> CODE CAMP <span>/</span> PROBLEM</span>
+
+  </div>
+
+  <div class="work-grid">
+    <article class="description">
+      <div class="panel-heading">▤ &nbsp; Problem description</div>
+
+      <div class="description-body">
+        <div class="problem-kicker" id="detail-kicker">01 / ARRAYS</div>
+        <h1 id="detail-title">Remove Duplicates from Sorted Array</h1>
+
+        <div class="meta">
+          <span class="difficulty easy" id="detail-difficulty">
+            <span aria-hidden="true"></span>
+            <strong id="detail-difficulty-text">Easy</strong>
+          </span>
+          <span class="tags" id="detail-topics"></span>
+        </div>
+
+        <p id="detail-description">
+          Given an integer array nums sorted in non-decreasing order, remove
+          duplicates so each unique element appears only once.
+        </p>
+        <h3>Example</h3>
+        <div class="example">
+          <pre><code id="detail-example"></code></pre>
+        </div>
+      </div>
+    </article>
+
+    <section class="editor">
+      <div class="editor-heading">
+        <div><span class="green-mark">⌘</span> Code editor</div>
+        <span class="editor-language" id="active-language">JavaScript</span>
+      </div>
+
+      <div class="editor-toolbar">
+        <label class="language-label" for="language-select">LANGUAGE</label>
+        <select class="language-value" id="language-select">
+          <option value="nodejs-24">JavaScript</option>
+          <option value="python-3.14">Python</option>
+          <option value="dotnet-csharp-10">C#</option>
+        </select>
+        <span class="editor-hint" id="editor-hint">JavaScript editor</span>
+        <button class="run-button" id="run-code" type="button">▶ &nbsp; Run</button>
+      </div>
+
+      <div class="code-editor">
+        <div id="monaco-editor" aria-label="Code editor"></div>
+      </div>
+
+      <div class="stdin-panel">
+        <label for="program-input">PROGRAM INPUT <span>(one value per line)</span></label>
+        <textarea id="program-input" rows="3" placeholder="First input&#10;Second input&#10;Third input"></textarea>
+      </div>
+
+      <div class="console">
+        <div class="console-head">
+          <span>⌄ &nbsp; OUTPUT</span>
+          <span>Backend</span>
+        </div>
+        <div class="console-body" id="code-output">
+          Execution output will appear here when the backend is connected.
+        </div>
+      </div>
+
+
+    </section>
+  </div>
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.58.0/min/vs/loader.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
