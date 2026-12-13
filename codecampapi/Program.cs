@@ -27,7 +27,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
                 "http://localhost:5173",
                 "http://localhost:3000",
-                "https://code-camp-web.vercel.app/"
+                "https://code-camp-web.vercel.app"
 
               )
               .AllowAnyHeader()
