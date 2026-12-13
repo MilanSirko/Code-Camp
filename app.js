@@ -255,8 +255,22 @@ runButton.addEventListener("click", async () => {
     return;
   }
 
-  const output = document.getElementById("code-output");
+  let output = document.getElementById("code-output")
+    ?? document.querySelector(".console-body");
+  if (!output) {
+    const consolePanel = document.querySelector(".console");
+    if (consolePanel) {
+      output = document.createElement("div");
+      output.id = "code-output";
+      output.className = "console-body";
+      consolePanel.append(output);
+    }
+  }
   const runtimeNote = document.getElementById("runtime-note");
+  if (!output) {
+    showerror("The output panel is missing from the page.");
+    return;
+  }
   runButton.disabled = true;
   if (runtimeNote) runtimeNote.textContent = "Running...";
   output.textContent = "Running code...";
