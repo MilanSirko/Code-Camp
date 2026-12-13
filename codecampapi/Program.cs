@@ -40,7 +40,18 @@ var apiKey = builder.Configuration["CompilerApi:Key"]
     ?? throw new InvalidOperationException("Hiányzik a CompilerApi kulcs konfiguráció.");
 var compilerBaseUrl = builder.Configuration["CompilerApi:BaseUrl"]
     ?? "https://api.onlinecompiler.io/api/";
-var compilerRunUrl = $"{compilerBaseUrl.TrimEnd('/')}/run-code-sync/";
+var compilerUri = new Uri(compilerBaseUrl, UriKind.Absolute);
+var compilerPath = compilerUri.AbsolutePath.TrimEnd('/');
+if (compilerPath.EndsWith("/run-code", StringComparison.OrdinalIgnoreCase))
+{
+    compilerPath = compilerPath[..^"run-code".Length] + "run-code-sync";
+}
+else if (!compilerPath.EndsWith("/run-code-sync", StringComparison.OrdinalIgnoreCase))
+{
+    if (string.IsNullOrEmpty(compilerPath)) compilerPath = "/api";
+    compilerPath += "/run-code-sync";
+}
+var compilerRunUrl = new UriBuilder(compilerUri) { Path = compilerPath + "/" }.Uri.ToString();
 
 builder.Services.AddHttpClient("CompilerApi", client =>
 {
@@ -155,6 +166,11 @@ app.MapPost("/api/run-code", async (
     if (!response.IsSuccessStatusCode)
     {
         var err = await response.Content.ReadAsStringAsync(ct);
+        if (err.TrimStart().StartsWith("<!DOCTYPE", StringComparison.OrdinalIgnoreCase)
+            || err.TrimStart().StartsWith("<html", StringComparison.OrdinalIgnoreCase))
+        {
+            err = $"Compiler API returned HTTP {(int)response.StatusCode}. Check CompilerApi:BaseUrl in the Render environment. Request URL: {compilerRunUrl}";
+        }
         return Results.Problem(
             detail: string.IsNullOrWhiteSpace(err) ? response.ReasonPhrase : err,
             statusCode: (int)response.StatusCode);
