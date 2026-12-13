@@ -258,7 +258,7 @@ runButton.addEventListener("click", async () => {
   const output = document.getElementById("code-output");
   const runtimeNote = document.getElementById("runtime-note");
   runButton.disabled = true;
-  runtimeNote.textContent = "Running...";
+  if (runtimeNote) runtimeNote.textContent = "Running...";
   output.textContent = "Running code...";
 
   try {
@@ -292,13 +292,23 @@ runButton.addEventListener("click", async () => {
       throw new Error(message || `Server error: ${response.status}`);
     }
 
-    output.textContent = typeof result === "string"
+    const stdout = typeof result === "string"
       ? result
-      : result.output ?? result.Output ?? result.stdout ?? result.result ?? JSON.stringify(result, null, 2);
-    runtimeNote.textContent = "Finished.";
+      : result.output ?? result.Output ?? result.stdout ?? result.result ?? "";
+    const stderr = typeof result === "object" && result !== null
+      ? result.error ?? result.Error ?? ""
+      : "";
+    const exitCode = typeof result === "object" && result !== null
+      ? result.exit_code ?? result.ExitCode
+      : undefined;
+    const outputLines = [stdout, stderr && `Error:\n${stderr}`];
+    if (exitCode != null && exitCode !== 0) outputLines.push(`Exit code: ${exitCode}`);
+    output.textContent = outputLines.filter(Boolean).join("\n\n")
+      || (typeof result === "string" ? result : JSON.stringify(result, null, 2));
+    if (runtimeNote) runtimeNote.textContent = "Finished.";
   } catch (error) {
     output.textContent = error.message;
-    runtimeNote.textContent = "Run failed.";
+    if (runtimeNote) runtimeNote.textContent = "Run failed.";
     showerror(error.message);
   } finally {
     runButton.disabled = false;

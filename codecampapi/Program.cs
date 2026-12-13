@@ -40,6 +40,7 @@ var apiKey = builder.Configuration["CompilerApi:Key"]
     ?? throw new InvalidOperationException("Hiányzik a CompilerApi kulcs konfiguráció.");
 var compilerBaseUrl = builder.Configuration["CompilerApi:BaseUrl"]
     ?? "https://api.onlinecompiler.io/api/";
+var compilerRunUrl = $"{compilerBaseUrl.TrimEnd('/')}/run-code-sync/";
 
 builder.Services.AddHttpClient("CompilerApi", client =>
 {
@@ -149,7 +150,7 @@ app.MapPost("/api/run-code", async (
         input = req.Input ?? string.Empty
     };
 
-    using var response = await client.PostAsJsonAsync($"{compilerBaseUrl}", payload, ct);
+    using var response = await client.PostAsJsonAsync(compilerRunUrl, payload, ct);
 
     if (!response.IsSuccessStatusCode)
     {
@@ -177,7 +178,9 @@ record RunSyncCodeRequest(string Compiler, string Code, string? Input);
 
 record OnlineCompilerSyncResponse(
     [property: JsonPropertyName("output")] string? Output,
-    [property: JsonPropertyName("status")] string? Status
+    [property: JsonPropertyName("error")] string? Error,
+    [property: JsonPropertyName("status")] string? Status,
+    [property: JsonPropertyName("exit_code")] int? ExitCode
 );
 
 [Table("problems")]
